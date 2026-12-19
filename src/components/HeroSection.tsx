@@ -1,47 +1,109 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FadeIn, Magnet, ContactButton } from "./Reusable";
 
 interface HeroSectionProps {
   onContactClick: () => void;
+  onResumeClick: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick }) => {
+type NavTab = {
+  id: string;
+  label: string;
+  href?: string;
+  onClick?: () => void;
+};
+
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onContactClick,
+  onResumeClick,
+}) => {
+  const [activeTab, setActiveTab] = useState<string>("about");
+  const [hoveredTab, setHoveredTab] = useState<string | null>(null);
+
+  const navTabs: NavTab[] = [
+    { id: "about", label: "About", href: "#about" },
+    { id: "services", label: "Services", href: "#services" },
+    { id: "projects", label: "Projects", href: "#projects" },
+    { id: "resume", label: "Resume", onClick: onResumeClick },
+    { id: "contact", label: "Contact", onClick: onContactClick },
+  ];
+
+  const currentPill = hoveredTab ?? activeTab;
+
   return (
     <section
       id="hero"
       className="relative h-screen w-full flex flex-col justify-between bg-[#0C0C0C] overflow-hidden"
       style={{ overflowX: "clip" }}
     >
-      {/* Top Group: Navbar + Headline stacked cleanly */}
+      {/* Top Group: Sliding Tabs Navbar + Headline */}
       <div className="w-full z-20 flex flex-col">
-        {/* Navbar */}
+        {/* Sliding Tabs Navbar */}
         <FadeIn delay={0} y={-20} className="w-full">
-          <nav className="w-full flex justify-between items-center px-6 md:px-10 pt-5 md:pt-7">
-            <a
-              href="#about"
-              className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
-            >
-              About
-            </a>
-            <a
-              href="#services"
-              className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
-            >
-              Services
-            </a>
-            <a
-              href="#projects"
-              className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
-            >
-              Projects
-            </a>
-            <button
-              onClick={onContactClick}
-              className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
-            >
-              Contact
-            </button>
+          <nav
+            className="w-full flex justify-center px-4 md:px-10 pt-5 md:pt-7"
+            onMouseLeave={() => setHoveredTab(null)}
+          >
+            <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 p-1.5 rounded-full bg-white/5 border border-[#D7E2EA]/15 backdrop-blur-md">
+              {navTabs.map((tab) => {
+                const isSelected = currentPill === tab.id;
+                const sharedClass =
+                  "relative px-3 sm:px-5 py-1.5 sm:py-2 rounded-full font-medium uppercase tracking-wider text-xs sm:text-sm md:text-base transition-colors duration-200 cursor-pointer";
+
+                const content = (
+                  <>
+                    {isSelected && (
+                      <motion.span
+                        layoutId="nav-sliding-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-full bg-[#D7E2EA] -z-10"
+                      />
+                    )}
+                    <span
+                      className={
+                        isSelected ? "text-[#0C0C0C]" : "text-[#D7E2EA]"
+                      }
+                    >
+                      {tab.label}
+                    </span>
+                  </>
+                );
+
+                if (tab.href) {
+                  return (
+                    <a
+                      key={tab.id}
+                      href={tab.href}
+                      onMouseEnter={() => setHoveredTab(tab.id)}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={sharedClass}
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onMouseEnter={() => setHoveredTab(tab.id)}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      tab.onClick?.();
+                    }}
+                    className={sharedClass}
+                  >
+                    {content}
+                  </button>
+                );
+              })}
+            </div>
           </nav>
         </FadeIn>
 
