@@ -24,7 +24,7 @@ const PROJECTS: ProjectItem[] = [
     summary:
       "Full-stack web and backend application featuring relational database schemas, RESTful API endpoints, and clean server-side validation.",
     tech: ["Next.js", "Python", "REST APIs", "SQLite", "CSS3"],
-    link: "https://github.com/kartik-5479",
+    link: "https://www.jodsparsh.com/",
     images: {
       col1Top: "/images/projects/jod-sparsh-1.png",
       col1Bottom: "/images/projects/jod-sparsh-2.png",
@@ -38,7 +38,7 @@ const PROJECTS: ProjectItem[] = [
     summary:
       "Structured logging and record management system for personal vlogging with normalized SQL tables and Python CRUD backend endpoints.",
     tech: ["Python", "SQL", "REST APIs", "Next.js", "Supabase"],
-    link: "https://github.com/kartik-5479",
+    link: "https://kg-log.vercel.app/",
     images: {
       col1Top: "/images/projects/kg-log-1.png",
       col1Bottom: "/images/projects/kg-log-2.png",
@@ -52,7 +52,7 @@ const PROJECTS: ProjectItem[] = [
     summary:
       "Flask-based calorie tracking and BMI calculation web app with food logging, meal recommendations, and SQLite persistence.",
     tech: ["Python", "Flask", "SQLite", "Machine Learning"],
-    link: "https://github.com/kartik-5479",
+    link: "https://meal-metric.vercel.app/",
     images: {
       col1Top: "/images/projects/mealmetric-1.png",
       col1Bottom: "/images/projects/mealmetric-2.png",
@@ -66,7 +66,7 @@ const PROJECTS: ProjectItem[] = [
     summary:
       "AI-powered medical report analysis platform using Google Gemini to extract lab parameters, compare values against reference ranges, and deliver plain-language summaries.",
     tech: ["Python", "Streamlit", "Google Gemini", "PyMuPDF", "Pillow", "Pandas", "NumPy"],
-    link: "https://github.com/kartik-5479",
+    link: "https://pusle-metrics-kartik.streamlit.app/",
     images: {
       col1Top: "/images/projects/pulse-metrics-1.png",
       col1Bottom: "/images/projects/pulse-metrics-2.png",
