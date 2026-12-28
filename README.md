@@ -1,5 +1,5 @@
 
-# ⚡ Kartik Kumar — Portfolio
+# ⚡ Kartik — Portfolio
 
 <p align="center">
   <strong>AI & Backend Engineer. Building intelligent, data-driven applications wrapped in a dark, 3D-interactive showcase.</strong>
